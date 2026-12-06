@@ -1,0 +1,76 @@
+# RRAM MVM Noise & Matrix-Metric Analysis
+
+RRAM 差分电导矩阵-向量乘法（MVM）读写噪声仿真、抗噪映射与矩阵结构指标（MRM / RPR）分析代码库。
+
+## 目录结构
+
+核心公共逻辑放在 `rram_mvm/`，每个实验的代码、CSV 数据和图表统一放在各自的 `experiments/<实验名>/` 目录中：
+
+```text
+RRAM_MVM_n2/
+├── run_all.py                      # 统一实验入口（支持全量或按需运行）
+├── rram_mvm/                       # 核心公共库
+│   ├── config.py                   # 共享物理参数、随机种子与路径
+│   ├── matrices.py                 # 矩阵生成（Gaussian/Bernoulli/Hadamard/Uniform）与 MRM/RPR 计算
+│   ├── simulation.py               # 差分电导缩放、读写噪声 MVM 仿真、Pearson 相关系数与 SNDR
+│   ├── noise_mapping.py            # 抗噪凸映射算法（Method 1A Frobenius clipping / Method 1B input-aware）
+│   ├── plotting.py                 # 统一出版级 Matplotlib 样式、配色与 PNG/PDF 导出
+│   └── io_utils.py                 # CSV 写入与目录工具
+└── experiments/                    # 按实验分目录（每个目录包含 run.py、data/、figures/）
+    ├── noise_sweep/                # 写入噪声标准差扫描（32×32 Gaussian / Bernoulli）
+    │   ├── run.py
+    │   ├── data/
+    │   └── figures/
+    ├── matrix_scale/               # 矩阵规模缩放对比（N = 2..32，Gaussian / Bernoulli / Hadamard）
+    │   ├── run.py
+    │   ├── data/
+    │   └── figures/
+    ├── predict_sndr/               # MRM 与 RPR 预测 SNDR 的分组交叉验证对比
+    │   ├── run.py
+    │   ├── data/
+    │   └── figures/
+    ├── svd_truncation/             # 32×32 高斯矩阵小奇异值截断实验
+    │   ├── run.py
+    │   ├── data/
+    │   └── figures/
+    ├── noise_mapping/              # Frobenius 与输入感知抗噪映射对比实验
+    │   ├── run.py
+    │   ├── data/
+    │   └── figures/
+    └── metric_correlations/        # 试次级 MRM/RPR 与 SNDR 相关性及自助法置信区间
+        ├── run.py
+        ├── data/
+        └── figures/
+```
+
+## 运行方式
+
+```bash
+# 查看可用实验列表
+python run_all.py --list
+
+# 运行全部 6 组实验
+python run_all.py
+
+# 只运行指定实验
+python run_all.py --only matrix_scale predict_sndr
+
+# 直接运行单个实验脚本（或使用 -m 方式）
+python experiments/noise_sweep/run.py --families Gaussian Bernoulli --size 32
+python experiments/noise_mapping/run.py
+python -m experiments.svd_truncation.run
+```
+
+## 环境与依赖
+
+- Python >= 3.10
+
+```bash
+pip install -r requirements.txt
+```
+
+## 协作约定
+
+- 新增实验请在 `experiments/<新实验名>/` 下按 `run.py` + `data/` + `figures/` 结构独立建目录。
+- 公共算法、仿真与绘图工具统一放在 `rram_mvm/`。
+- 开发前先 `git pull`，建议在新分支上开发后再合并到 `main`。
