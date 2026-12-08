@@ -13,7 +13,7 @@ RRAM_MVM_n2/
 │   ├── config.py                   # 共享物理参数、随机种子与路径
 │   ├── matrices.py                 # 矩阵生成（Gaussian/Bernoulli/Hadamard/Uniform）与 MRM/RPR 计算
 │   ├── simulation.py               # 差分电导缩放、读写噪声 MVM 仿真、Pearson 相关系数与 SNDR
-│   ├── noise_mapping.py            # 抗噪凸映射算法（Method 1A Frobenius clipping / Method 1B input-aware）
+│   ├── noise_mapping.py            # Peak Clipping 抗噪映射算法
 │   ├── plotting.py                 # 统一出版级 Matplotlib 样式、配色与 PNG/PDF 导出
 │   └── io_utils.py                 # CSV 写入与目录工具
 └── experiments/                    # 按实验分目录（每个目录包含 run.py、data/、figures/）
@@ -33,7 +33,7 @@ RRAM_MVM_n2/
     │   ├── run.py
     │   ├── data/
     │   └── figures/
-    ├── noise_mapping/              # Frobenius 与输入感知抗噪映射对比实验
+    ├── noise_mapping/              # Peak Clipping 与 SVD 截断对比实验
     │   ├── run.py
     │   ├── data/
     │   └── figures/
@@ -60,6 +60,8 @@ python experiments/noise_sweep/run.py --families Gaussian Bernoulli --size 32
 python experiments/noise_mapping/run.py
 python -m experiments.svd_truncation.run
 ```
+
+`noise_mapping` 用同一张 32×32 高斯矩阵、100 条输入和 200 次配对噪声试次比较 Peak Clipping 与 SVD 截断。两种方法的调节参数不同，合图横轴统一为相对矩阵改变量 `||M̃−M||F / ||M||F`，三列依次为 RPR、correlation 和 SNDR；另有以设计 NL 倍数为横轴的 Peak Clipping 单独图。Peak Clipping 的设计 NL 从 0 到实际 NL 的 3 倍；SVD 截断阈值从 0 到原始最大奇异值的 30%。旧输入感知方法及旧图、数据已移至 `archive/noise_mapping_legacy/`，不参与当前实验。
 
 ## 环境与依赖
 

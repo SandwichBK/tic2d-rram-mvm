@@ -31,7 +31,7 @@ EXPERIMENTS: dict[str, tuple[str, Callable]] = {
         svd_truncation.run,
     ),
     "noise_mapping": (
-        "Frobenius and input-aware noise-resistant mapping on a 32x32 Gaussian matrix",
+        "Peak Clipping vs SVD truncation on a 32x32 Gaussian matrix",
         noise_mapping.run,
     ),
     "metric_correlations": (
