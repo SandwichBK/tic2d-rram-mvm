@@ -1,5 +1,7 @@
 # RRAM MVM Noise & Matrix-Metric Analysis
 
+新增从头训练对照：[Olivetti Hardware-aware training](experiments/checkerboard_inpainting_hat/README.md)。运行 `python experiments/checkerboard_inpainting_hat/run.py`，平行比较 unaware / HAT 与训练后 Peak Clipping 的四种组合。
+
 新增应用实验：[Olivetti 棋盘格缺失像素补全](experiments/checkerboard_inpainting/README.md)。
 运行 `python experiments/checkerboard_inpainting/run.py`，比较不优化与 Peak Clipping 的两层 32×32 矩阵映射。
 

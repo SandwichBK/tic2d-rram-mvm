@@ -1,0 +1,52 @@
+{
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "steps": 3000,
+  "batch_size": 32,
+  "regularization": 0.001,
+  "optimizer": "Adam",
+  "learning_rate": "cosine 0.003 to 0.0001",
+  "hat_noise_draws": 4,
+  "validation_noise_draws": 32,
+  "selections": [
+    {
+      "seed": 101,
+      "training": "Unaware",
+      "step": 3000,
+      "validation_mse": 0.000811624912752994
+    },
+    {
+      "seed": 101,
+      "training": "HAT",
+      "step": 3000,
+      "validation_mse": 0.006745097656127885
+    },
+    {
+      "seed": 202,
+      "training": "Unaware",
+      "step": 2800,
+      "validation_mse": 0.0008114231937097307
+    },
+    {
+      "seed": 202,
+      "training": "HAT",
+      "step": 3000,
+      "validation_mse": 0.006719053189993534
+    },
+    {
+      "seed": 303,
+      "training": "Unaware",
+      "step": 3000,
+      "validation_mse": 0.0008115052054295426
+    },
+    {
+      "seed": 303,
+      "training": "HAT",
+      "step": 3000,
+      "validation_mse": 0.00674093360435068
+    }
+  ]
+}
