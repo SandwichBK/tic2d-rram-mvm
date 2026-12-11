@@ -1,5 +1,8 @@
 # RRAM MVM Noise & Matrix-Metric Analysis
 
+新增应用实验：[Olivetti 棋盘格缺失像素补全](experiments/checkerboard_inpainting/README.md)。
+运行 `python experiments/checkerboard_inpainting/run.py`，比较不优化与 Peak Clipping 的两层 32×32 矩阵映射。
+
 RRAM 差分电导矩阵-向量乘法（MVM）读写噪声仿真、抗噪映射与矩阵结构指标（MRM / RPR）分析代码库。
 
 ## 目录结构
